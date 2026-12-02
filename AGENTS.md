@@ -7,6 +7,7 @@
 - **Python 工具链**：所有 Python 相关操作（依赖管理、环境处理、脚本执行）统一使用 `uv`（例如 `uv run`），禁止直接调用裸 `python` / `python3`。
 - **测试与评测输出**：测试技能产生的输出文件统一保存到 `./output/`（已被 `.gitignore` 忽略），评测工作区按 `output/<skill-id>-workspace/iteration-N/` 组织。测试带样本文件的技能时，先将样本复制到 `./output/` 下再运行，避免修改或污染 `evals/files/` 中的原文件。
 - **变更同步**：修改技能行为后，同步检查对应的 `evals/evals.json` 是否需要更新；待办、评测记录与后续任务维护在 `PLAN.md` 中。
+- **跨工作区同步提醒**：本仓库是技能源码仓库；提交并推送技能更新后，主动提醒用户在已安装该技能的目标工作区同步更新其 `.agents/skills/<skill-id>/` 副本（避免其他工作区继续加载旧版 `SKILL.md`）。
 
 ## Skill 标准目录结构
 
